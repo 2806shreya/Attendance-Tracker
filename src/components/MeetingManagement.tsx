@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -12,7 +12,7 @@ import {
 import type { Meeting } from "@/types/auth";
 
 export function MeetingManagement() {
-  const [meetings, setMeetings] = useState<Meeting[]>(getMeetings());
+  const [meetings, setMeetings] = useState<Meeting[]>([]);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [date, setDate] = useState("");
@@ -24,6 +24,9 @@ export function MeetingManagement() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
+useEffect(() => {
+  setMeetings(getMeetings());
+}, []);
 
 const handleAddMeeting = () => {
   setError("");
@@ -117,37 +120,71 @@ const handleAddMeeting = () => {
           {editingId ? "Edit Meeting" : "Create New Meeting"}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Input
-            placeholder="Meeting Title"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-          />
-          <Input
-            placeholder="Location"
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
-          />
-          <Input
-            placeholder="Description"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            className="md:col-span-2"
-          />
-          <Input
-            type="date"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-          />
-          <Input
-            type="time"
-            value={startTime}
-            onChange={(e) => setStartTime(e.target.value)}
-          />
-          <Input
-            type="time"
-            value={endTime}
-            onChange={(e) => setEndTime(e.target.value)}
-          />
+          <div>
+  <label className="block text-sm font-medium mb-2">
+    Meeting Title
+  </label>
+  <Input
+    placeholder="Enter meeting title"
+    value={title}
+    onChange={(e) => setTitle(e.target.value)}
+  />
+</div>
+
+<div>
+  <label className="block text-sm font-medium mb-2">
+    Location
+  </label>
+  <Input
+    placeholder="Enter meeting location"
+    value={location}
+    onChange={(e) => setLocation(e.target.value)}
+  />
+</div>
+
+<div className="md:col-span-2">
+  <label className="block text-sm font-medium mb-2">
+    Description
+  </label>
+  <Input
+    placeholder="Enter meeting description"
+    value={description}
+    onChange={(e) => setDescription(e.target.value)}
+  />
+</div>
+
+<div>
+  <label className="block text-sm font-medium mb-2">
+    Meeting Date
+  </label>
+  <Input
+    type="date"
+    value={date}
+    onChange={(e) => setDate(e.target.value)}
+  />
+</div>
+
+<div>
+  <label className="block text-sm font-medium mb-2">
+    Start Time
+  </label>
+  <Input
+    type="time"
+    value={startTime}
+    onChange={(e) => setStartTime(e.target.value)}
+  />
+</div>
+
+<div>
+  <label className="block text-sm font-medium mb-2">
+    End Time
+  </label>
+  <Input
+    type="time"
+    value={endTime}
+    onChange={(e) => setEndTime(e.target.value)}
+  />
+</div>
           <div className="md:col-span-2 flex gap-2">
             <Button
               onClick={editingId ? () => handleSaveEdit(editingId) : handleAddMeeting}
