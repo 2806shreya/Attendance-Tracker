@@ -25,7 +25,7 @@ export function AdminDashboard() {
           Admin Dashboard
         </h2>
 
-        <p className="text-gray-400 mt-2">
+        <p className="text-gray-500 mt-2">
           Welcome! Manage meetings, members and attendance from here.
         </p>
       </div>
@@ -34,33 +34,33 @@ export function AdminDashboard() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
-        <div className="bg-gray-900 rounded-xl border border-gray-700 p-6">
-          <p className="text-gray-400">Total Meetings</p>
-          <h3 className="text-4xl font-bold mt-2 text-blue-400">
+        <div className="bg-white rounded-xl border border-gray-200 p-6">
+          <p className="text-gray-500">Total Meetings</p>
+          <h3 className="text-4xl font-bold mt-2 text-gray-900">
             {meetings.length}
           </h3>
         </div>
 
-        <div className="bg-gray-900 rounded-xl border border-gray-700 p-6">
-          <p className="text-gray-400">Total Members</p>
-          <h3 className="text-4xl font-bold mt-2 text-green-400">
+        <div className="bg-white rounded-xl border border-gray-200 p-6">
+          <p className="text-gray-500">Total Members</p>
+          <h3 className="text-4xl font-bold mt-2 text-gray-900">
             {members.length}
           </h3>
         </div>
 
-        <div className="bg-gray-900 rounded-xl border border-gray-700 p-6">
-          <p className="text-gray-400">Attendance</p>
-          <h3 className="text-4xl font-bold mt-2 text-yellow-400">
+        <div className="bg-white rounded-xl border border-gray-200 p-6">
+          <p className="text-gray-500">Attendance</p>
+          <h3 className="text-4xl font-bold mt-2 text-gray-900">
             --
           </h3>
-          <p className="text-xs text-gray-500 mt-2">
+          <p className="text-xs text-gray-400 mt-2">
             Coming Soon
           </p>
         </div>
 
-        <div className="bg-gray-900 rounded-xl border border-gray-700 p-6">
-          <p className="text-gray-400">Today's Meetings</p>
-          <h3 className="text-4xl font-bold mt-2 text-purple-400">
+        <div className="bg-white rounded-xl border border-gray-200 p-6">
+          <p className="text-gray-500">Today's Meetings</p>
+          <h3 className="text-4xl font-bold mt-2 text-gray-900">
             {todaysMeetings.length}
           </h3>
         </div>
@@ -69,7 +69,7 @@ export function AdminDashboard() {
 
       {/* Quick Actions */}
 
-      <div className="bg-gray-900 rounded-xl border border-gray-700 p-6">
+      <div className="bg-white rounded-xl border border-gray-200 p-6">
 
         <h3 className="text-2xl font-semibold mb-5">
           Quick Actions
@@ -86,6 +86,7 @@ export function AdminDashboard() {
               Manage Members
             </Button>
           </Link>
+          
 
           <Button
             variant="outline"
@@ -100,14 +101,14 @@ export function AdminDashboard() {
 
       {/* Recent Meetings */}
 
-      <div className="bg-gray-900 rounded-xl border border-gray-700 p-6">
+      <div className="bg-white rounded-xl border border-gray-200 p-6">
 
         <h3 className="text-2xl font-semibold mb-5">
           Recent Meetings
         </h3>
 
         {meetings.length === 0 ? (
-          <p className="text-gray-400">
+          <p className="text-gray-500">
             No meetings created yet.
           </p>
         ) : (
@@ -119,17 +120,17 @@ export function AdminDashboard() {
               .map((meeting) => (
                 <div
                   key={meeting.id}
-                  className="border border-gray-700 rounded-lg p-4"
+                  className="border border-gray-200 rounded-lg p-4"
                 >
                   <h4 className="font-semibold text-lg">
                     {meeting.title}
                   </h4>
 
-                  <p className="text-gray-400">
+                  <p className="text-gray-500">
                     {new Date(meeting.date).toLocaleDateString()}
                   </p>
 
-                  <p className="text-gray-500 text-sm">
+                  <p className="text-gray-400 text-sm">
                     {meeting.startTime} - {meeting.endTime}
                   </p>
                 </div>

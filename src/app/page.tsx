@@ -3,57 +3,98 @@ import { Button } from "@/components/ui/button";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950">
-      <div className="sticky top-0 bg-gray-900/80 backdrop-blur border-b border-gray-700 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <h1 className="font-serif text-2xl font-bold">Attendance Tracker</h1>
+    <div className="min-h-screen bg-gray-100">
+      {/* Navbar */}
+      <div className="sticky top-0 bg-white border-b border-gray-200 shadow-sm z-50">
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <h1 className="font-serif text-2xl font-bold text-[#14213D]">
+            Attendance Tracker
+          </h1>
         </div>
       </div>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="flex flex-1 flex-col items-center justify-center min-h-[calc(100vh-200px)]">
-          <div className="text-center space-y-8">
-            <div>
-              <h1 className="font-serif text-7xl font-bold mb-4">Attendance Tracker</h1>
-              <p className="text-gray-400 text-xl">Manage meetings, members, and attendance with ease</p>
+      <main className="max-w-7xl mx-auto px-6 py-12">
+        <div className="flex flex-col items-center justify-center min-h-[calc(100vh-180px)]">
+
+          {/* Hero */}
+          <div className="text-center">
+            <h1 className="font-serif text-6xl font-bold text-[#14213D] mb-4">
+              Attendance Tracker
+            </h1>
+
+            <p className="text-gray-600 text-xl mb-8">
+              Manage meetings, members, and attendance with ease
+            </p>
+
+            <Link href="/login">
+              <Button className="px-10 py-6 text-lg">
+                Admin Login
+              </Button>
+            </Link>
+          </div>
+
+          {/* Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 w-full max-w-5xl">
+
+            <div className="bg-white rounded-xl shadow-md p-8 border border-gray-200 text-center">
+              <div className="text-5xl mb-4"></div>
+
+              <h3 className="text-xl font-bold text-[#14213D] mb-3">
+                Meeting Management
+              </h3>
+
+              <p className="text-gray-600">
+                Create, edit and manage meetings easily.
+              </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/login">
-                <Button className="px-8 py-6 text-lg bg-blue-600 hover:bg-blue-700">
-                  Admin Login
-                </Button>
-              </Link>
+            <div className="bg-white rounded-xl shadow-md p-8 border border-gray-200 text-center">
+              <div className="text-5xl mb-4"></div>
+
+              <h3 className="text-xl font-bold text-[#14213D] mb-3">
+                Member Management
+              </h3>
+
+              <p className="text-gray-600">
+                Add, remove and manage team members.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 max-w-3xl mx-auto">
-              <div className="bg-gray-900 border border-gray-700 rounded-lg p-6">
-                <div className="text-3xl mb-2">📅</div>
-                <h3 className="font-bold mb-2">Meeting Management</h3>
-                <p className="text-gray-400 text-sm">Create, edit, and delete meetings easily</p>
-              </div>
+            <div className="bg-white rounded-xl shadow-md p-8 border border-gray-200 text-center">
+              <div className="text-5xl mb-4"></div>
 
-              <div className="bg-gray-900 border border-gray-700 rounded-lg p-6">
-                <div className="text-3xl mb-2">👥</div>
-                <h3 className="font-bold mb-2">Member Management</h3>
-                <p className="text-gray-400 text-sm">Add, remove, and manage team members</p>
-              </div>
+              <h3 className="text-xl font-bold text-[#14213D] mb-3">
+                Export Data
+              </h3>
 
-              <div className="bg-gray-900 border border-gray-700 rounded-lg p-6">
-                <div className="text-3xl mb-2">📊</div>
-                <h3 className="font-bold mb-2">Export Data</h3>
-                <p className="text-gray-400 text-sm">Export attendance data as CSV or JSON</p>
-              </div>
+              <p className="text-gray-600">
+                Export attendance data as CSV or JSON.
+              </p>
             </div>
 
-            <div className="bg-gray-900 border border-gray-700 rounded-lg p-8 max-w-2xl mx-auto">
-              <h3 className="font-bold text-lg mb-4">Demo Credentials</h3>
-              <div className="space-y-2 text-left font-mono text-sm bg-gray-800 p-4 rounded">
-                <div>Email: <span className="text-green-400">admin@attendance.local</span></div>
-                <div>Password: <span className="text-green-400">admin123</span></div>
+          </div>
+
+          {/* Demo Credentials */}
+          <div className="mt-14 w-full max-w-2xl">
+            <div className="bg-white rounded-xl shadow-md border border-gray-200 p-8">
+              <h3 className="text-2xl font-bold text-[#14213D] text-center mb-6">
+                Demo Credentials
+              </h3>
+
+              <div className="bg-gray-100 rounded-lg p-5 space-y-2 text-center">
+                <p>
+                  <span className="font-semibold">Email:</span>{" "}
+                  admin@attendance.local
+                </p>
+
+                <p>
+                  <span className="font-semibold">Password:</span>{" "}
+                  admin123
+                </p>
               </div>
             </div>
           </div>
+
         </div>
       </main>
     </div>

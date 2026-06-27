@@ -107,22 +107,21 @@ export function LoginForm() {
         </Button>
 
       </form>
+<div className="rounded-xl border border-gray-200 bg-gray-50 p-5">
 
-      <div className="rounded-lg border border-gray-700 bg-gray-900 p-4">
+  <p className="font-semibold text-[#14213D]">
+    Demo Credentials
+  </p>
 
-        <p className="font-semibold">
-          Demo Credentials
-        </p>
+  <p className="text-gray-600 mt-2">
+    Email: admin@attendance.local
+  </p>
 
-        <p className="text-gray-400 mt-2">
-          Email: admin@attendance.local
-        </p>
+  <p className="text-gray-600">
+    Password: admin123
+  </p>
 
-        <p className="text-gray-400">
-          Password: admin123
-        </p>
-
-      </div>
+</div>
 
     </div>
   );

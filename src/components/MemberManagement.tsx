@@ -48,8 +48,8 @@ export function MemberManagement() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-gray-900 border border-gray-700 rounded-lg p-6">
-        <h2 className="text-xl font-bold mb-4">Add New Member</h2>
+      <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+        <h2 className="text-xl font-bold text-[#14213D] mb-4">Add New Member</h2>
         <div className="flex flex-col gap-4">
           <Input
             placeholder="Member Name"
@@ -68,22 +68,22 @@ export function MemberManagement() {
         </div>
       </div>
 
-      <div className="bg-gray-900 border border-gray-700 rounded-lg overflow-hidden">
+      <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-800 border-b border-gray-700">
+            <thead className="bg-gray-100 border-b border-gray-200">
               <tr>
-                <th className="px-6 py-3 text-left text-sm font-semibold">Name</th>
-                <th className="px-6 py-3 text-left text-sm font-semibold">Email</th>
-                <th className="px-6 py-3 text-left text-sm font-semibold">Joined</th>
-                <th className="px-6 py-3 text-left text-sm font-semibold">Actions</th>
+                <th className="px-6 py-3 text-left text-sm font-semibold text-[#14213D]">Name</th>
+                <th className="px-6 py-3 text-left text-sm font-semibold text-[#14213D]">Email</th>
+                <th className="px-6 py-3 text-left text-sm font-semibold text-[#14213D]">Joined</th>
+                <th className="px-6 py-3 text-left text-sm font-semibold text-[#14213D]">Actions</th>
               </tr>
             </thead>
             <tbody>
               {members.map((member) => (
                 <tr
                   key={member.id}
-                  className="border-b border-gray-700 hover:bg-gray-800 transition"
+                  className="border-b border-gray-200 hover:bg-gray-50 transition"
                 >
                   {editingId === member.id ? (
                     <>
@@ -101,7 +101,7 @@ export function MemberManagement() {
                           className="h-8"
                         />
                       </td>
-                      <td className="px-6 py-3 text-gray-400">
+                      <td className="px-6 py-3 text-gray-600">
                         {new Date(member.joinedAt).toLocaleDateString()}
                       </td>
                       <td className="px-6 py-3 flex gap-2">
@@ -124,8 +124,8 @@ export function MemberManagement() {
                   ) : (
                     <>
                       <td className="px-6 py-3">{member.name}</td>
-                      <td className="px-6 py-3 text-gray-400">{member.email}</td>
-                      <td className="px-6 py-3 text-gray-400">
+                      <td className="px-6 py-3 text-gray-600">{member.email}</td>
+                      <td className="px-6 py-3 text-gray-600">
                         {new Date(member.joinedAt).toLocaleDateString()}
                       </td>
                       <td className="px-6 py-3 flex gap-2">
@@ -153,7 +153,7 @@ export function MemberManagement() {
         </div>
       </div>
 
-      <div className="text-gray-400 text-sm">
+      <div className="text-gray-600 text-sm">
         Total Members: <span className="font-bold">{members.length}</span>
       </div>
     </div>

@@ -2,7 +2,7 @@ import { Meeting, Member } from "@/types/auth";
 
 const MEETINGS_KEY = "attendance_meetings";
 const MEMBERS_KEY = "attendance_members";
-
+const ATTENDANCE_KEY = "attendance_records";
 // ---------- Meetings ----------
 
 export function getMeetings(): Meeting[] {
@@ -123,4 +123,33 @@ export function deleteMember(id: string) {
   const members = getMembers().filter((m) => m.id !== id);
 
   localStorage.setItem(MEMBERS_KEY, JSON.stringify(members));
+}
+// ---------- Attendance ----------
+
+export function getAttendance() {
+  if (typeof window === "undefined") return {};
+
+  const data = localStorage.getItem(ATTENDANCE_KEY);
+
+  return data ? JSON.parse(data) : {};
+}
+
+export function saveAttendance(
+  meetingId: string,
+  attendance: Record<string, boolean>
+) {
+  const allAttendance = getAttendance();
+
+  allAttendance[meetingId] = attendance;
+
+  localStorage.setItem(
+    ATTENDANCE_KEY,
+    JSON.stringify(allAttendance)
+  );
+}
+
+export function getAttendanceForMeeting(meetingId: string) {
+  const allAttendance = getAttendance();
+
+  return allAttendance[meetingId] || {};
 }
